@@ -1,6 +1,7 @@
 // import mousetrap from 'mousetrap';
 // import 'mousetrap-global-bind';
 import './_mousetrap'
+import { use_keyboard } from './use keyboard'
 
 const { max } = Math
 
@@ -72,7 +73,7 @@ export function bind(
     global = true,
     priority = 0,
     when = true,
-  } = {},
+  }: use_keyboard = {},
 ): number {
   shortcut = normalize(shortcut)
   let handler = (e) => {

@@ -1,6 +1,6 @@
 import { bind, unbind } from 'lib/web/keyboard'
 
-type use_keyboard = Partial<{
+export type use_keyboard = Partial<{
   prevent_default: boolean
   stop_propagation: boolean
   global: boolean
