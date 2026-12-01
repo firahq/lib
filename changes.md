@@ -213,3 +213,4 @@ it's not really faster to join an array of strings than string add.
 ## 01
 
 - web/react: + `flag`
+- web/keyboard: make keyboard customizable as use keyboard

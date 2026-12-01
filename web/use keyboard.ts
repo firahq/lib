@@ -1,5 +1,4 @@
-import { bind, unbind } from 'lib/web/keyboard';
-import { useEffect } from 'react';
+import { bind, unbind } from 'lib/web/keyboard'
 
 type use_keyboard = Partial<{
   prevent_default: boolean
@@ -12,33 +11,23 @@ type use_keyboard = Partial<{
 
 /**
  * Bind an action to a shortcut
- * 
+ *
  * multiple actions can bind to the same shortcut simultaneously
- * 
+ *
  * global: fire the shortcut even inside an input/textarea/select
- * 
+ *
  * all flags default to on
  */
-export function use_keyboard(shortcut: string, action: (event: KeyboardEvent) => void, options: use_keyboard = {}) {
-  const { prevent_default = true, stop_propagation = true, global = true, priority = 0,
-    when = true
-  } = options
-
-  useEffect(() => {
-    if (is(when, 'boolean') && !when) {
-      return
-    }
-    
-    const shortcutid = bind(shortcut, (e) => {
-      if (is(when, 'function') && !when()) {
-        return
-      }
-
-      prevent_default && e.preventDefault?.()
-      stop_propagation && e.stopPropagation?.()
-
-      action(e)
-    }, { global, priority }
+export function use_keyboard(
+  shortcut: string,
+  action: (event: KeyboardEvent) => void,
+  options: use_keyboard = {},
+) {
+  use_effect(() => {
+    const shortcutid = bind(
+      shortcut,
+      action,
+      options,
     )
 
     return () => unbind(shortcutid)
