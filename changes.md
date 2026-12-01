@@ -208,4 +208,8 @@ it's not really faster to join an array of strings than string add.
   - one level nesting at most
   - doesnt initialize when non existing, just resolve to fallback
 
+# dec 2026
 
+## 01
+
+- web/react: + `flag`

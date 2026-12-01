@@ -209,7 +209,7 @@ export function listen(event: event, fn: (e: Event) => any, ref: any = window) {
 /**
  * usage: focus={flag(focus == index)}
  */
-export function flag(v: boolean) {
+export function flag(v: boolean | undefined | nil) {
   if (v) {
     return ''
   } else {
