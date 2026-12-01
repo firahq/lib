@@ -206,6 +206,17 @@ export function listen(event: event, fn: (e: Event) => any, ref: any = window) {
   cleanups.add(() => element.removeEventListener(event, fn))
 }
 
+/**
+ * usage: focus={flag(focus == index)}
+ */
+export function flag(v: boolean) {
+  if (v) {
+    return ''
+  } else {
+    return nil
+  } 
+}
+
 type use_ref = typeof use_ref
 type use_state = typeof use_state
 type use_effect = typeof use_effect
@@ -222,6 +233,7 @@ type use_variants = typeof use_variants
 type use_event = typeof use_event
 type use_mouse_glitch = typeof use_mouse_glitch
 type forward = typeof forward
+type flag = typeof flag
 declare global {
   var use_ref: use_ref
   var use_state: use_state
@@ -239,4 +251,5 @@ declare global {
   var use_event: use_event
   var use_mouse_glitch: use_mouse_glitch
   var forward: forward
+  var flag: flag
 }
